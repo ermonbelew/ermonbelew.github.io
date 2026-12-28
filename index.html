@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ermon Belew: products I've built</title>
+<meta name="description" content="Ermon Belew leads AI and data solutions for a federal HR system and builds software products on his own time. Four of them are described here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10202f;
+    --slate: #4d5c6b;
+    --line: #cfd6de;
+    --paper: #f3f5f7;
+    --sheet: #ffffff;
+    --blue: #1f4e79;
+    --marker: #e8b931;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--blue); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; }
+
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Opening */
+  .opening { padding: 4.5rem 0 3rem; }
+  .opening h1 {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+    max-width: 16ch;
+  }
+  .opening p { max-width: 62ch; margin: 0 0 1rem; color: var(--slate); font-size: 1.1875rem; }
+  .opening p strong { color: var(--ink); font-weight: 600; }
+  .contact { margin-top: 1.5rem; font-family: "Archivo", Arial, sans-serif; font-size: 0.9375rem; }
+  .contact a { margin-right: 1.5rem; display: inline-block; padding: 0.25rem 0; }
+
+  /* Ledger: the index of work */
+  .ledger { background: var(--sheet); border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .ledger table { width: 100%; border-collapse: collapse; font-family: "Archivo", Arial, sans-serif; }
+  .ledger caption { text-align: left; padding: 1.5rem 0 0.75rem; font-weight: 700; font-size: 1.0625rem; }
+  .ledger th, .ledger td { text-align: left; padding: 0.9rem 1rem 0.9rem 0; border-top: 1px solid var(--line); vertical-align: top; font-size: 0.9375rem; }
+  .ledger thead th { font-weight: 600; color: var(--slate); font-size: 0.8125rem; border-top: none; padding-bottom: 0.4rem; }
+  .ledger tbody th { font-weight: 700; font-size: 1.0625rem; white-space: nowrap; }
+  .ledger tbody th a { color: var(--ink); }
+  .ledger .status { color: var(--ink); }
+  .ledger .status::before {
+    content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem;
+    background: var(--marker); border: 1px solid var(--ink); transform: translateY(-1px);
+  }
+  .ledger .since { color: var(--slate); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Project records */
+  .project { padding: 4rem 0 3.5rem; border-bottom: 1px solid var(--line); }
+  .project h2 {
+    font-family: "Archivo", Arial, sans-serif; font-stretch: 108%; font-weight: 800;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 0.5rem;
+  }
+  .project .lede { font-size: 1.1875rem; max-width: 60ch; margin: 0 0 2rem; color: var(--slate); }
+  .shot { margin: 0 0 2rem; border: 1px solid var(--ink); background: #0c1422; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { background: var(--sheet); border-top: 1px solid var(--ink); padding: 0.6rem 0.9rem; font-family: "Archivo", Arial, sans-serif; font-size: 0.8125rem; color: var(--slate); }
+
+  .record { display: grid; grid-template-columns: 11rem 1fr; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+  .record dt, .record dd { padding: 1rem 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .record dt { font-family: "Archivo", Arial, sans-serif; font-weight: 700; font-size: 0.9375rem; padding-right: 1.5rem; }
+  .record dd { max-width: 62ch; }
+  .record dd p { margin: 0 0 0.6rem; }
+  .record dd p:last-child { margin-bottom: 0; }
+  .record dd ul { margin: 0; padding-left: 1.1rem; }
+  .record dd li { margin-bottom: 0.35rem; }
+
+  /* Flows: real sequences, so they are numbered */
+  .flow { list-style: none; counter-reset: step; display: flex; flex-wrap: wrap; gap: 0.5rem 0; margin: 0; padding: 0; font-family: "Archivo", Arial, sans-serif; font-size: 0.875rem; }
+  .flow li { counter-increment: step; display: flex; align-items: center; }
+  .flow li span { border: 1px solid var(--ink); background: var(--sheet); padding: 0.35rem 0.65rem; }
+  .flow li span::before { content: counter(step) ". "; color: var(--slate); font-variant-numeric: tabular-nums; }
+  .flow li:not(:last-child)::after { content: ""; width: 1.1rem; height: 1px; background: var(--ink); }
+
+  .links { margin-top: 1.5rem; font-family: "Archivo", Arial, sans-serif; font-size: 0.9375rem; }
+  .links a { margin-right: 1.5rem; }
+
+  /* Day job */
+  .dayjob { padding: 4rem 0; }
+  .dayjob h2 { font-family: "Archivo", Arial, sans-serif; font-weight: 800; font-stretch: 108%; font-size: 1.75rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  .dayjob p { max-width: 62ch; margin: 0 0 1rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; border-top: 4px solid var(--ink); margin: 2rem 0 0; padding: 0; list-style: none; font-family: "Archivo", Arial, sans-serif; }
+  .facts li { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; color: var(--slate); }
+  .facts b { display: block; color: var(--ink); font-size: 1.5rem; font-weight: 800; font-stretch: 108%; line-height: 1.2; }
+
+  footer { background: var(--ink); color: #dfe5eb; padding: 2.5rem 0; font-family: "Archivo", Arial, sans-serif; font-size: 0.9375rem; }
+  footer a { color: #ffffff; margin-right: 1.5rem; }
+  footer p { margin: 0 0 0.5rem; }
+  footer .fine { color: #9fb0c0; font-size: 0.8125rem; margin-top: 1rem; max-width: 70ch; }
+
+  @media (max-width: 40rem) {
+    .opening { padding-top: 3rem; }
+    .record { grid-template-columns: 1fr; }
+    .record dt { border-bottom: none; padding-bottom: 0; }
+    .record dd { padding-top: 0.35rem; }
+    .ledger thead { display: none; }
+    .ledger tr { display: block; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+    .ledger th, .ledger td { display: block; border: none; padding: 0.1rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+    <h1>I lead AI and data work on a federal HR system. These are the products I build after hours.</h1>
+    <p>I'm <strong>Ermon Belew</strong>, AI &amp; Data Solutions Lead at Cathexis, based in Alexandria, Virginia. By day I own data operations for a personnel system used at more than 165 embassies. On my own time I find a paperwork problem, build the software that removes it, and put it in front of the people who have the problem.</p>
+    <p>Four of those builds are below, with what each one does, how it works and where it stands today.</p>
+    <p class="contact">
+      <a href="mailto:e.belew@outlook.com">e.belew@outlook.com</a>
+      <a href="https://www.linkedin.com/in/ermon-belew-1278a765/">LinkedIn</a>
+    </p>
+  </div>
+</header>
+
+<section class="ledger" aria-label="Index of projects">
+  <div class="wrap">
+    <table>
+      <caption>The work, at a glance</caption>
+      <thead>
+        <tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Where it stands</th><th scope="col">Since</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="#walkthru-iq">WalkThru IQ</a></th>
+          <td>Turns a contractor's spoken walkthrough into a priced estimate</td>
+          <td class="status">On the App Store and web, with paying subscribers</td>
+          <td class="since">July 2026</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#rfp">RFP Response Tool</a></th>
+          <td>Drafts RFP and security questionnaire answers from past responses</td>
+          <td class="status">Piloted with one consulting firm, second client onboarding</td>
+          <td class="since">May 2026</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#agent">Financial analytics agent</a></th>
+          <td>Researches and trades a brokerage account on a schedule, inside hard limits</td>
+          <td class="status">Runs every market day on a live account</td>
+          <td class="since">June 2026</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#daycare">Daycare enrollment website</a></th>
+          <td>Puts a state enrollment packet online and fills in the official form</td>
+          <td class="status">In use by a licensed Virginia provider</td>
+          <td class="since">2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<main>
+
+<article class="project" id="walkthru-iq">
+  <div class="wrap">
+    <h2>WalkThru IQ</h2>
+    <p class="lede">A contractor walks a job, talks through what they see, and gets a priced, line-item estimate in about a minute.</p>
+    <figure class="shot">
+      <img src="walkthru-iq.jpg" width="1126" height="610" alt="WalkThru IQ home page: the headline reads Walk the job. Talk it through. Done., beside a phone recording a walkthrough and an estimate totaling $7,570 that a client has approved and paid.">
+      <figcaption>walkthruiq.com, December 2026</figcaption>
+    </figure>
+    <dl class="record">
+      <dt>The problem</dt>
+      <dd>Remodelers and painters price jobs at the kitchen table after a day on site. Estimates go out late, and the numbers come from memory.</dd>
+      <dt>What I built</dt>
+      <dd>
+        <p>An iOS and web app, in English and Spanish. The contractor records a walkthrough by voice, adds photos or notes, and the app produces an estimate priced for the job's ZIP code. The same record then becomes an approval link for the customer, an invoice and a work plan for the crew.</p>
+        <ol class="flow" aria-label="How a job moves through WalkThru IQ">
+          <li><span>Walk</span></li><li><span>Talk</span></li><li><span>Priced</span></li><li><span>Approved</span></li><li><span>Paid</span></li>
+        </ol>
+      </dd>
+      <dt>How it works</dt>
+      <dd>AI handles the parts it is good at: transcribing speech, pulling out rooms, measurements and scope, and drafting the line items. Ordinary code owns every dollar figure, so the model never does arithmetic on a customer's price. Material prices are checked against retailer listings.</dd>
+      <dt>My role</dt>
+      <dd>Founder and product lead. I set the roadmap, built it, shipped it to the App Store, set up monthly and annual subscriptions, and decide what goes into each release from what users report.</dd>
+      <dt>Where it stands</dt>
+      <dd>
+        <ul>
+          <li>Seven releases shipped since July 2026</li>
+          <li>Live on the App Store and the web</li>
+          <li>Early users converted to paying subscribers</li>
+          <li>A shoppable materials list was added in a recent release</li>
+        </ul>
+      </dd>
+    </dl>
+    <p class="links"><a href="https://walkthruiq.com">Visit walkthruiq.com</a><a href="https://apps.apple.com/us/app/walkthru-iq/id6796055519">See it on the App Store</a></p>
+  </div>
+</article>
+
+<article class="project" id="rfp">
+  <div class="wrap">
+    <h2>RFP Response Tool</h2>
+    <p class="lede">A company's past proposals become a library that drafts the next one.</p>
+    <dl class="record">
+      <dt>The problem</dt>
+      <dd>Consulting firms answer the same RFP and security questionnaire questions again and again. The best answers already exist, scattered across old spreadsheets and documents, so each response starts with days of searching and retyping.</dd>
+      <dt>What I built</dt>
+      <dd>
+        <p>A web application that takes in a firm's past responses, stores each question and answer, and drafts answers to a new questionnaire from the closest matches. A person reviews and edits every draft before anything is submitted.</p>
+        <ol class="flow" aria-label="How an RFP moves through the tool">
+          <li><span>Load past responses</span></li><li><span>Build answer library</span></li><li><span>Match new questions</span></li><li><span>Draft answers</span></li><li><span>Review and submit</span></li>
+        </ol>
+      </dd>
+      <dt>How it works</dt>
+      <dd>A parser reads questionnaire spreadsheets, including messy ones. Answers are stored in PostgreSQL with pgvector so the tool can retrieve past answers by meaning, not only by keyword. The Claude API writes each draft from the retrieved answers. The library grows with every response, so drafts improve over time.</dd>
+      <dt>Built with</dt>
+      <dd>FastAPI, PostgreSQL with pgvector, React, Claude API</dd>
+      <dt>Where it stands</dt>
+      <dd>Piloted with a consulting firm on its own RFP responses. A second client is onboarding.</dd>
+    </dl>
+  </div>
+</article>
+
+<article class="project" id="agent">
+  <div class="wrap">
+    <h2>Financial analytics agent</h2>
+    <p class="lede">A rules-based Python program that researches stocks, trades a small live account on a schedule, and reports what it did every day.</p>
+    <dl class="record">
+      <dt>Why I built it</dt>
+      <dd>I wanted to run an automated system against real consequences: money on the line, rules it cannot break, and a daily account of its decisions. It is a personal project on my own account, and it is rules-based code, not an AI model.</dd>
+      <dt>What it does</dt>
+      <dd>
+        <p>Each market day it scores a list of stocks on price action, news, analyst ratings and social signals, ranks the ideas, and places trades through the Alpaca brokerage API.</p>
+        <ol class="flow" aria-label="The agent's daily cycle">
+          <li><span>Research</span></li><li><span>Score and rank</span></li><li><span>Risk check</span></li><li><span>Trade</span></li><li><span>Report</span></li>
+        </ol>
+      </dd>
+      <dt>The limits</dt>
+      <dd>
+        <p>Every proposed trade passes through a risk manager that the strategy cannot override:</p>
+        <ul>
+          <li>A cap on how much of the account any one position can hold</li>
+          <li>A cap on positions in the same sector</li>
+          <li>A limit on day trades, to stay inside brokerage rules</li>
+          <li>Daily and weekly loss halts that stop new trades</li>
+          <li>A kill switch: one file on disk stops all trading</li>
+        </ul>
+      </dd>
+      <dt>The daily report</dt>
+      <dd>A text and an email after the close: account equity, the day's gain or loss, a market health reading, best and worst positions, and trades closed. Every decision, including trades it skipped and why, is written to a log.</dd>
+      <dt>Built with</dt>
+      <dd>Python, Alpaca API, pandas, scheduled jobs on macOS</dd>
+      <dt>Where it stands</dt>
+      <dd>Running since June 2026 and profitable since launch.</dd>
+    </dl>
+  </div>
+</article>
+
+<article class="project" id="daycare">
+  <div class="wrap">
+    <h2>Daycare enrollment website</h2>
+    <p class="lede">A licensed home daycare's state enrollment packet, moved from paper in a filing drawer to a form parents finish on their phone.</p>
+    <dl class="record">
+      <dt>The problem</dt>
+      <dd>Virginia requires an eight-page enrollment packet for every child. The provider printed it, families filled it in by hand, and the only copy lived in a folder at her house, where it could be lost or damaged.</dd>
+      <dt>What I built</dt>
+      <dd>
+        <p>A website where the provider sends each family a private link. Parents answer the questions on a phone and sign. The provider reviews, asks for corrections or approves, completes her part and signs. The site then fills in the original state form with every answer, checkbox, signature and date.</p>
+        <ol class="flow" aria-label="How an enrollment moves through the site">
+          <li><span>Sent to parent</span></li><li><span>Submitted</span></li><li><span>Corrections, if needed</span></li><li><span>Provider signs</span></li><li><span>Completed</span></li>
+        </ol>
+      </dd>
+      <dt>Keeping records safe</dt>
+      <dd>
+        <ul>
+          <li>Parents need no account; each family's link opens only their own form</li>
+          <li>The provider signs in with her own login, and database rules restrict every record to her</li>
+          <li>Each signature is tied to the exact answers it covered, so a form changed after signing cannot be completed without a new signature</li>
+          <li>Every signed version of the PDF is kept, and all records can be downloaded as one backup</li>
+          <li>Notification emails never contain child or family details</li>
+        </ul>
+      </dd>
+      <dt>Built with</dt>
+      <dd>TypeScript, Supabase (PostgreSQL, sign-in, row-level security), Cloudflare Pages, automated tests for the form rules and the full browser flow</dd>
+      <dt>Where it stands</dt>
+      <dd>In use by one licensed provider in Virginia.</dd>
+    </dl>
+  </div>
+</article>
+
+<section class="dayjob" aria-labelledby="dayjob-h">
+  <div class="wrap">
+    <h2 id="dayjob-h">The day job</h2>
+    <p>At Cathexis I own data operations for a U.S. Department of State HR personnel system. I take enhancements from a user's request through requirements, testing and release with five Agile teams, and I resolve the production issues users at post raise.</p>
+    <p>I'm also leading Microsoft Copilot adoption for the delivery team, building AI-assisted workflows for requirements, test development, training material and job aids.</p>
+    <p>Before that: release manager and then product owner on the U.S. Army's global HR system, analytics and forecasting work at Deloitte for the Navy and Ginnie Mae, and HR system modernization at Accenture Federal Services.</p>
+    <ul class="facts">
+      <li><b>3,000</b>users of the State system</li>
+      <li><b>165+</b>embassies served</li>
+      <li><b>11+ years</b>in federal technology</li>
+      <li><b>Active Secret</b>security clearance</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="mailto:e.belew@outlook.com">e.belew@outlook.com</a><a href="https://www.linkedin.com/in/ermon-belew-1278a765/">LinkedIn</a><a href="https://walkthruiq.com">WalkThru IQ</a></p>
+    <p class="fine">Ermon Belew, Alexandria, Virginia. The projects on this page are personal work and are not affiliated with or endorsed by my employer or any government agency. The financial analytics agent is a personal project and nothing here is investment advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
