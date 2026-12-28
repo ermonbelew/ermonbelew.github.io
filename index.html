@@ -193,13 +193,15 @@
       <dd><p>A walkthrough with a customer produces a lot of detail. Remodelers and renovation contractors have to take notes while they talk, things get missed, and the estimate is rebuilt later from memory.</p><p>It can then take days, sometimes weeks, for that estimate to reach the customer. The longer it takes, the less work gets approved.</p></dd>
       <dt>What I built</dt>
       <dd>
-        <p>An app for iOS, Android and the web, in English and Spanish. The contractor records the walkthrough as it happens, by voice with photos or notes, so nothing has to be written down or remembered. The app then builds an estimate priced for the job's ZIP code, using local labor and material prices. The same record then becomes an approval link for the customer, an invoice and a work plan for the crew.</p>
+        <p>An app for iOS, Android and the web, in English and Spanish. The contractor records the walkthrough as it happens, by voice with photos or notes, so nothing has to be written down or remembered. The app then builds an estimate priced for the job's ZIP code, using the contractor's own rates and current local market prices. The same record then becomes an approval link for the customer, an invoice and a work plan for the crew.</p>
         <ol class="flow" aria-label="How a job moves through WalkThru IQ">
           <li><span>Walk</span></li><li><span>Talk</span></li><li><span>Priced</span></li><li><span>Approved</span></li><li><span>Paid</span></li>
         </ol>
       </dd>
       <dt>How it works</dt>
-      <dd>AI handles the parts it is good at: transcribing speech, pulling out rooms, measurements and scope, and drafting the line items. Ordinary code owns every dollar figure, so the model never does arithmetic on a customer's price. Material prices are checked against retailer listings.</dd>
+      <dd><p>AI handles the parts it is good at: transcribing speech, pulling out rooms, measurements and scope, and drafting the line items. Ordinary code owns every dollar figure, so the model never does arithmetic on a customer's price.</p><p>Every line shows where its price came from: the contractor's own rate, or a local market estimate labeled as one, with material prices checked against retailer listings. The contractor reviews and confirms before anything goes to the customer.</p><p>Recordings, photos and notes are saved on the phone first and uploaded when there is signal, so a job site with no reception loses nothing.</p></dd>
+      <dt>Built with</dt>
+      <dd>React Native with Expo: one codebase for iOS, Android and the web</dd>
       <dt>My role</dt>
       <dd>Founder and product lead. I set the roadmap, built it, shipped it on iOS, Android and the web, set up monthly and annual subscriptions, and decide what goes into each release from what users report.</dd>
       <dt>Where it stands</dt>
